@@ -43,7 +43,8 @@ public class EnrollmentSystem {
         }catch (Exception ex) {
        
             System.out.print(ex);  
-      
+            
+            System.out.println("Connection failed");
             return false;
         }
          return true;
