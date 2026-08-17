@@ -19,8 +19,12 @@ public class StudentsForm extends javax.swing.JFrame {
         EnrollmentSystem b = new EnrollmentSystem();
         b.DBConnect();
         
+        String searchText = search.getText();
+        if (searchText.equals("Search")) searchText = ""; // HOPEFULLY shows tables after saving
+    
+        
         try{
-            String query = "select * from students where concat(studid, studname, studadd, studcrs, studgender, yrlvl) like '%" + search.getText() + "%'";
+            String query = "select * from students where concat(studid, studname, studadd, studcrs, studgender, yrlvl) like '%" + searchText + "%'";
             b.rs = b.st.executeQuery(query);
             System.out.println("Success with sql!");  
             
@@ -46,6 +50,20 @@ public class StudentsForm extends javax.swing.JFrame {
      */
     public StudentsForm() {
         initComponents();
+        studTable.addMouseListener(new java.awt.event.MouseAdapter() {
+    @Override
+    public void mouseClicked(java.awt.event.MouseEvent evt) {
+        int row = studTable.getSelectedRow();
+        if (row >= 0) {
+            studid.setText(studTable.getValueAt(row, 0).toString());
+            studname.setText(studTable.getValueAt(row, 1).toString());
+            studadd.setText(studTable.getValueAt(row, 2).toString());
+            studcrs.setText(studTable.getValueAt(row, 3).toString());
+            studgender.setText(studTable.getValueAt(row, 4).toString());
+            yrlvl.setText(studTable.getValueAt(row, 5).toString());
+        }
+    }
+});
     }
 
     /**
@@ -119,8 +137,10 @@ public class StudentsForm extends javax.swing.JFrame {
         saveBtn.addActionListener(this::saveBtnActionPerformed);
 
         editBtn.setText("Edit");
+        editBtn.addActionListener(this::editBtnActionPerformed);
 
         deleteBtn.setText("Delete");
+        deleteBtn.addActionListener(this::deleteBtnActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -131,33 +151,38 @@ public class StudentsForm extends javax.swing.JFrame {
                 .addComponent(jLabel1)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(71, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(studadd, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(studcrs, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(studgender, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(yrlvl, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                            .addComponent(jLabel2)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(studid, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                            .addComponent(jLabel3)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                            .addComponent(studname, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addGap(12, 12, 12)
+                .addGap(22, 22, 22)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel2)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(studid, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel3)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(yrlvl, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(studgender, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(studcrs, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(studadd, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(studname, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(6, 6, 6)
-                        .addComponent(saveBtn)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 40, Short.MAX_VALUE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(6, 6, 6)
+                                .addComponent(saveBtn)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(editBtn)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(deleteBtn))
+                            .addComponent(search, javax.swing.GroupLayout.PREFERRED_SIZE, 171, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(237, 237, 237))
+                    .addGroup(layout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(editBtn)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(deleteBtn))
-                    .addComponent(search, javax.swing.GroupLayout.PREFERRED_SIZE, 171, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 465, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap())
+                        .addComponent(jScrollPane2)
+                        .addContainerGap())))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -197,7 +222,7 @@ public class StudentsForm extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
+    
     private void searchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_searchActionPerformed
@@ -220,7 +245,8 @@ public class StudentsForm extends javax.swing.JFrame {
 
     private void saveBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_saveBtnActionPerformed
         Students c = new Students();
-        c.newstudent(String.valueOf(studid.getText()),studname.getText(),studadd.getText(),studcrs.getText(),studgender.getText(),yrlvl.getText());
+        c.newstudent(Integer.parseInt(studid.getText()),studname.getText(),studadd.getText(),studcrs.getText(),studgender.getText(),yrlvl.getText());
+        showRecords();
     }//GEN-LAST:event_saveBtnActionPerformed
 
     private void studnameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_studnameActionPerformed
@@ -230,6 +256,26 @@ public class StudentsForm extends javax.swing.JFrame {
     private void studidActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_studidActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_studidActionPerformed
+
+    private void editBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_editBtnActionPerformed
+        if (studid.getText().trim().isEmpty()) {
+        System.out.println("No student selected!");
+        return;
+        }
+        Students c = new Students();
+        c.updateStudent(Integer.parseInt(studid.getText()), studname.getText(), studadd.getText(), studcrs.getText(), studgender.getText(), yrlvl.getText());
+        showRecords();
+    }//GEN-LAST:event_editBtnActionPerformed
+
+    private void deleteBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteBtnActionPerformed
+        if (studid.getText().trim().isEmpty()) {
+            System.out.println("No student selected!");
+            return;
+        }
+        Students c = new Students();
+        c.deleteStudent(Integer.parseInt(studid.getText()));
+        showRecords();
+    }//GEN-LAST:event_deleteBtnActionPerformed
 
     /**
      * @param args the command line arguments

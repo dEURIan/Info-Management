@@ -20,7 +20,7 @@ public class EnrollmentSystem {
 
     Statement st;
 
-    ResultSet rs; 
+    static ResultSet rs; 
 
     public static void main(String[] args) { 
       StudentsForm a = new StudentsForm();
@@ -32,9 +32,10 @@ public class EnrollmentSystem {
  
        try{
 
-            Class.forName("com.mysql.jdbc.Driver");
-
-            con = DriverManager.getConnection("jdbc:mysql://localhost:3306/enrollmentsystem?zeroDateTimeBehavior=CONVERT_TO_NULL","root","root"); //(db, user, pass)
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            con = DriverManager.getConnection(
+            "jdbc:mysql://localhost:3306/enrollmentsystem?zeroDateTimeBehavior=CONVERT_TO_NULL&useSSL=false&allowPublicKeyRetrieval=true",
+             "root", "root"); //(db, user, pass)
 
             st = con.createStatement();  
 
