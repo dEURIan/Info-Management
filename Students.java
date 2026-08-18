@@ -45,14 +45,13 @@ public class Students {
         }
     }
     
-    public void updateStudent(int studid, String studname, String studadd, String studcrs, String studgender, String yrlvl){
+    public void updateStudent(int studid, String studname, String studadd, String studcrs, String yrlvl){
         EnrollmentSystem b = new EnrollmentSystem();
         b.DBConnect();
         try{
             String query = "update students set studname = '" + studname 
                 + "', studadd = '" + studadd 
-                + "', studcrs = '" + studcrs 
-                + "', studgender = '" + studgender 
+                + "', studcrs = '" + studcrs
                 + "', yrlvl = '" + yrlvl 
                 + "' where studid = " + studid;
             int rows = b.st.executeUpdate(query);
